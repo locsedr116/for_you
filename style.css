@@ -1,0 +1,606 @@
+/* ===== THÊM CSS CHO CÂU HỎI ===== */
+.question-container {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.question-text {
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    text-shadow: 0 0 10px white;
+    margin-bottom: 20px;
+}
+
+.choice-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.choice-btn {
+    padding: 14px 30px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animation riêng cho từng nút */
+@keyframes bounceIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    70% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes slideInLeft {
+    from { transform: translateX(-50px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(50px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Hiệu ứng cho nút khi hover */
+.choice-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+}
+
+.choice-btn:hover::before {
+    width: 170px;
+    height: 170px;
+}
+
+.choice-btn:active {
+    animation: pulse 0.3s ease;
+}
+
+#yesBtn {
+    background: linear-gradient(45deg, #4CAF50, #8BC34A);
+    color: white;
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.7);
+    animation: slideInRight 0.6s ease-out;
+}
+
+#noBtn {
+    background: linear-gradient(45deg, #f44336, #FF9800);
+    color: white;
+    box-shadow: 0 0 15px rgba(244, 67, 54, 0.7);
+    animation: slideInLeft 0.6s ease-out;
+}
+
+/* Nút mới */
+#exitBtn {
+    background: linear-gradient(45deg, #ff0000, #ff6666);
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+    animation: bounceIn 0.5s ease-out;
+}
+
+#backBtn {
+    background: linear-gradient(45deg, #2196F3, #03A9F4);
+    color: white;
+    box-shadow: 0 0 15px rgba(33, 150, 243, 0.7);
+    animation: bounceIn 0.5s ease-out 0.1s backwards;
+}
+
+.choice-btn:active {
+    transform: scale(0.95);
+}
+
+.choice-btn:hover {
+    box-shadow: 0 0 20px white;
+}
+
+/* Hiệu ứng click */
+@keyframes clickEffect {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+.choice-btn.clicked {
+    animation: clickEffect 0.3s ease;
+}
+
+/* Container cho nút phụ */
+.secondary-buttons {
+    display: none; /* Ẩn ban đầu */
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    margin-top: 20px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Animation cho ẩn/hiện nút */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-20px); }
+}
+
+@keyframes slideOutLeft {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(-50px); }
+}
+
+@keyframes slideOutRight {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(50px); }
+}
+
+/* Animation cho việc thay đổi câu hỏi */
+@keyframes questionChange {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    50% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.question-text.changing {
+    animation: questionChange 0.8s ease forwards;
+}
+
+/* CÁC PHẦN CSS KHÁC GIỮ NGUYÊN */
+* {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ===== CSS GIỮ NGUYÊN NHƯ CŨ ===== */
+* { box-sizing: border-box; }
+html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background-color: #FFB5C0; overflow: hidden;
+}
+.wrapper {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%); z-index: 2; width: 100%; text-align: center;
+}
+.text {
+    color: white; font-weight: bold; opacity: 0;
+    transform: translateY(10px); transition: 0.8s ease;
+    text-shadow: 0 0 15px white;
+}
+.text.show { opacity: 1; transform: translateY(0); }
+#topText { font-size: 28px; margin-bottom: 14px; }
+#bottomText { font-size: 22px; margin-top: 14px; }
+#mainImage {
+    max-width: 90%; max-height: 80vh; margin: 0 auto; border-radius: 30px;
+    border: 6px solid white; box-shadow: 0 0 40px rgba(255,255,255,0.8);
+    opacity: 0; transform: translateY(120px) scale(0.9); pointer-events: none; cursor: zoom-in;
+    position: relative;
+}
+#mainImage.show {
+    opacity: 1; transform: translateY(0) scale(1); pointer-events: auto;
+    transition: transform 0.9s cubic-bezier(.22,1,.36,1), opacity 0.6s ease;
+}
+#mainImage:active { transform: scale(0.97); }
+#mainImage::after {
+    content: ""; position: absolute; inset: 0; border-radius: 30px;
+    background: rgba(255,255,255,0.6); opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+}
+#mainImage.clicked::after { opacity: 1; }
+#overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex;
+    align-items: center; justify-content: center; opacity: 0; pointer-events: none;
+    transition: 0.5s ease; z-index: 999;
+}
+#overlay.show { opacity: 1; pointer-events: auto; }
+#zoomImage {
+    max-width: 95%; max-height: 85vh; border-radius: 0; box-shadow: 0 0 60px white;
+    transform: scale(0.7) rotate(0deg); transition: 0.5s ease;
+}
+#overlay.show #zoomImage { transform: scale(1) rotate(var(--rot, 0deg)); }
+.controls { position: absolute; bottom: 30px; display: flex; gap: 14px; }
+.control-btn {
+    padding: 12px 22px; border-radius: 30px; border: none; font-weight: bold; cursor: pointer;
+    color: white; background: rgba(255,255,255,0.25); backdrop-filter: blur(6px);
+    display: inline-flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+}
+.control-btn.save {
+    background: linear-gradient(45deg, #ffd700, #ff69b4); box-shadow: 0 0 20px white; text-decoration: none;
+}
+.rotate-btn {
+    position: absolute; top: 20px; right: 20px; width: 52px; height: 52px;
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+    border-radius: 50%; border: none; cursor: pointer;
+    background: linear-gradient(45deg, #ffd700, #ff69b4); color: white;
+    box-shadow: 0 0 15px white, 0 0 30px rgba(255,215,0,0.6); transition: transform 0.2s ease;
+}
+.rotate-btn:active { transform: scale(0.9) rotate(-15deg); }
+button, a { outline: none; -webkit-tap-highlight-color: transparent; }
+button:active, a.control-btn:active { transform: scale(0.94); }
+.pixel-heart {
+    position: fixed; display: grid; grid-template-columns: repeat(7, var(--p)); gap: 0; pointer-events: none;
+    animation: floatUp linear forwards; z-index: 1;
+}
+.pixel-heart span { width: var(--p); height: var(--p); background: var(--c); }
+.pixel-heart span.empty { background: transparent; }
+@keyframes floatUp { 0% { transform: translateY(0); opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(-110vh); opacity: 0; } }
+.pixel-particle {
+    position: fixed; width: 6px; height: 6px; background: white; box-shadow: 0 0 8px white;
+    pointer-events: none; animation: particleFly 600ms ease-out forwards; z-index: 9999;
+}
+@keyframes particleFly { from { transform: translate(0, 0) scale(1); opacity: 1; } to { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; } }
+#closeBtn {
+    background: rgba(0, 0, 0, 0.9); border: 2px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 12px rgba(255,255,255,0.6), inset 0 0 8px rgba(255,255,255,0.4);
+    font-size: 16px; letter-spacing: 0.5px; transition: background 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
+}
+#closeBtn:hover {
+    background: rgba(255,255,255,0.35); box-shadow: 0 0 20px white, inset 0 0 10px rgba(255,255,255,0.6);
+}
+#closeBtn:active {
+    transform: scale(0.92); box-shadow: 0 0 10px rgba(255,255,255,0.8), inset 0 0 12px rgba(255,255,255,0.8);
+}
+#letter {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: flex;
+    align-items: center; justify-content: center; z-index: 50; opacity: 0; pointer-events: none; transition: 0.5s ease;
+}
+#letter.show { opacity: 1; pointer-events: auto; }
+.letter-content {
+    background: #fff; width: 85%; max-width: 380px; padding: 26px 22px; border-radius: 22px;
+    text-align: center; box-shadow: 0 0 40px rgba(255,255,255,0.9); transform: scale(0.8); transition: 0.5s ease;
+}
+#letter.show .letter-content { transform: scale(1); }
+.letter-content h2 { margin: 0 0 12px; color: #ff69b4; }
+.letter-content p { font-size: 16px; line-height: 1.6; color: #333; margin-bottom: 18px; }
+.view-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 12px 26px; border-radius: 30px; border: none; cursor: pointer;
+    background: linear-gradient(45deg, #ff69b4, #ffd700); color: white;
+    font-weight: 600; font-size: 16px; line-height: 1; box-shadow: 0 0 18px rgba(255,105,180,0.8);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+.view-btn svg { width: 20px; height: 20px; display: block; }
+.view-btn span { display: flex; align-items: center; line-height: 1; }
+
+/* ===== NÚT NHẠC TRÒN (LIQUID GLASS) ===== */
+.music-toggle {
+    position: fixed;
+    left: 18px;
+    bottom: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.45);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.14), inset 0 0 12px rgba(255,255,255,0.45);
+    cursor: pointer;
+    z-index: 2000;
+    opacity: 0;
+    transform: scale(0.6);
+    pointer-events: none;
+    transition: 0.36s cubic-bezier(.22,1,.36,1);
+}
+.music-toggle.show {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+.music-toggle:active { transform: scale(0.92); }
+.music-toggle svg { width: 22px; height: 22px; fill: white; filter: drop-shadow(0 0 6px rgba(255,255,255,0.9)); }
+
+/* ===== THANH TAB BAR NHẠC (LIFTED + LIQUID GLASS) ===== */
+.music-bar {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 90px;
+    height: 64px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18), inset 0 0 18px rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    z-index: 1999;
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.45s cubic-bezier(.22,1,.36,1), opacity 0.45s ease;
+}
+.music-bar.show {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* layout */
+.music-bar .left {
+    min-width: 120px;
+    display:flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.music-bar .song-title {
+    font-weight: 700;
+    color: white;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.music-bar .song-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+}
+
+.icon-btn {
+    width: 48px; height: 48px; border-radius: 12px;
+    display:inline-flex; align-items:center; justify-content:center;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.06);
+    cursor: pointer; color: white;
+    transition: transform 0.12s ease;
+}
+.icon-btn:active { transform: scale(0.94); }
+.icon-btn svg { width: 22px; height: 22px; fill: white; filter: drop-shadow(0 0 4px rgba(255,255,255,0.6)); }
+
+/* ===== SEEK (White Liquid Glass) ===== */
+.seek-wrap { flex: 2; display:flex; align-items:center; gap:10px; margin-left:6px; margin-right:6px; min-width:180px; }
+.seek {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg,
+        rgba(255,255,255,0.95) var(--pct, 0%),
+        rgba(255,255,255,0.12) var(--pct, 0%)
+    );
+    border: 0px solid rgba(255,255,255,0.22);
+    box-shadow: inset 0 6px 18px rgba(255,255,255,0.06), 0 4px 14px rgba(0,0,0,0.10);
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    transition: box-shadow 180ms ease;
+}
+.seek:focus { box-shadow: 0 6px 20px rgba(255,255,255,0.08); }
+
+/* thumb (nút kéo) */
+.seek::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,1), rgba(245,245,245,0.95));
+    border: 2px solid rgba(255,255,255,0.95);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12), inset 0 -2px 6px rgba(0,0,0,0.04);
+    margin-top: 0px;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.seek:active::-webkit-slider-thumb { transform: scale(0.98); box-shadow: 0 8px 18px rgba(0,0,0,0.15); }
+
+/* Firefox */
+.seek::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,1), rgba(245,245,245,0.95));
+    border: 2px solid rgba(255,255,255,0.95);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12), inset 0 -2px 6px rgba(0,0,0,0.04);
+}
+
+.seek::-moz-range-track {
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg,
+        rgba(255,255,255,0.95) 0%,
+        rgba(255,255,255,0.12) 0%);
+    border: none;
+}
+
+.time {
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+    min-width:64px; text-align:right;
+}
+
+/* small responsive adjustments */
+@media (max-width:420px) {
+    .music-bar { left: 10px; right: 10px; bottom: 86px; height: 64px; padding: 8px 10px; border-radius: 14px; }
+    .music-bar .left { min-width: 90px; }
+    .seek-wrap { min-width:120px; }
+    .choice-buttons { flex-direction: column; gap: 15px; }
+    .choice-btn { width: 100%; max-width: 200px; }
+    .secondary-buttons { flex-direction: column; }
+}
+
+/* ===== CREDIT TEXT ===== */
+.credit {
+  position: fixed;
+  top: 7px;
+  left: 7px;
+  font-size: 7px;
+  color: #ffffff;
+  font-weight: 500;
+  z-index: 100005;
+  pointer-events: none;
+  user-select: none;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.28);
+  background: rgba(0,0,0,0.14);
+  padding: 4px 8px;
+  border-radius: 8px;
+  backdrop-filter: blur(2px);
+}
+
+/* ===== PIXEL FIREWORK (Glow) ===== */
+.pixel {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: explode 1600ms cubic-bezier(.22,1,.36,1) forwards;
+  z-index: 99999;
+}
+.pixel::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  background: currentColor;
+  filter: blur(14px);
+  opacity: 0.85;
+}
+@keyframes explode {
+  0% {
+    transform: translate(0,0) scale(1);
+    opacity: 1;
+  }
+  70% { opacity: 0.9; }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(0.35);
+    opacity: 0;
+  }
+}
+
+/* nhỏ hơn trên màn hình nhỏ */
+@media (max-width:420px) {
+  .credit { font-size:10px; top:8px; left:8px; padding:3px 6px; }
+}
+
+@keyframes freeRipple {
+    from {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.8;
+    }
+    to {
+        transform: translate(-50%, -50%) scale(18);
+        opacity: 0;
+    }
+}
+
+/* ===== ANIMATION CHO CÂU HỎI ===== */
+.question-text {
+    animation: questionAnimation 3s ease-in-out infinite;
+    position: relative;
+}
+
+@keyframes questionAnimation {
+    0% {
+        transform: scale(1);
+        text-shadow: 0 0 10px white;
+    }
+    50% {
+        transform: scale(1.05);
+        text-shadow: 0 0 20px #ff69b4, 0 0 30px #ff69b4;
+    }
+    100% {
+        transform: scale(1);
+        text-shadow: 0 0 10px white;
+    }
+}
+
+/* Hiệu ứng nhấp nháy cho dấu */
+.question-text::after {
+    content: ">⁠.⁠<";
+    display: inline-block;
+    animation: blink 1.5s infinite;
+    opacity: 1;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Animation di chuyển nhẹ cho toàn bộ container câu hỏi */
+.question-container {
+    animation: floatContainer 6s ease-in-out infinite;
+}
+
+@keyframes floatContainer {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Thông báo nổi */
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+    20% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+    30% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Làm mờ toàn trang trước khi thoát */
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* Overlay làm mờ trang (màu đen) */
+.page-fade-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    opacity: 0;
+    pointer-events: none;          /* không chặn thao tác khi chưa show */
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+.page-fade-overlay.show {
+    opacity: 1;
+    pointer-events: auto;          /* bắt đầu chặn click khi đã tối */
+}
